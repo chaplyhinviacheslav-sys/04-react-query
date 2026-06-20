@@ -1,5 +1,12 @@
 import axios from 'axios';
-import type { MoviesResponse } from '../types/movie';
+import type { Movie } from '../types/movie';
+
+interface MoviesResponse {
+  page: number;
+  results: Movie[];
+  total_pages: number;
+  total_results: number;
+}
 
 const token = import.meta.env.VITE_TMDB_TOKEN;
 const baseUrl = 'https://api.themoviedb.org/3/search/movie';
