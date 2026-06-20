@@ -60,9 +60,6 @@ function App() {
       <SearchBar onSubmit={handleSearch} />
       {isLoading && <Loader />}
       {isError && <ErrorMessage />}
-      {!isLoading && !isError && movies.length > 0 && (
-        <MovieGrid movies={movies} onSelect={setSelectedMovie} />
-      )}
       {!isLoading && !isError && totalPages > 1 && (
         <ReactPaginate
           pageCount={totalPages}
@@ -75,6 +72,9 @@ function App() {
           nextLabel={'\u2192'}
           previousLabel={'\u2190'}
         />
+      )}
+      {!isLoading && !isError && movies.length > 0 && (
+        <MovieGrid movies={movies} onSelect={setSelectedMovie} />
       )}
       {isFetching && !isLoading && <Loader />}
       {selectedMovie && (
